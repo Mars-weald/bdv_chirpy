@@ -54,6 +54,7 @@ func main() {
 	serveM.HandleFunc("GET /api/chirps", apiConch.getChirpsEndpoint)
 	serveM.HandleFunc("GET /api/chirps/{chirpID}", apiConch.getSingleChirp)
 	serveM.HandleFunc("POST /api/users", apiConch.userHandler)
+	serveM.HandleFunc("POST /api/login", apiConch.loginHandler)
 
 	fmt.Printf("Serving files from . on port: 8080\n")
 	sever.ListenAndServe()

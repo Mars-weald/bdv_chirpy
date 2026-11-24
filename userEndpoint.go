@@ -7,6 +7,7 @@ import (
 	"os"
 	"time"
 
+	"github.com/Mars-weald/bdv_chirpy/internal/auth"
 	"github.com/Mars-weald/bdv_chirpy/internal/database"
 	"github.com/google/uuid"
 )
@@ -19,9 +20,10 @@ type User struct {
 }
 
 func (conf apiConfig) userHandler(writer http.ResponseWriter, req *http.Request) {
-	//decoding request for email
+	//decoding request for email & password
 	type emailGet struct {
-		Email string `json:"email"`
+		Password string `json:"password"`
+		Email    string `json:"email"`
 	}
 
 	texto := emailGet{}
@@ -33,11 +35,23 @@ func (conf apiConfig) userHandler(writer http.ResponseWriter, req *http.Request)
 		os.Exit(1)
 	}
 
+	//Hash password
+	hashed := "unset"
+	if texto.Password != "" {
+		hashed, err = auth.HashPassword(texto.Password)
+		if err != nil {
+			fmt.Printf("ERROR hashing: %s\n", err)
+			os.Exit(1)
+		}
+	}
+	fmt.Println(hashed)
+
 	parameters := database.CreateUserParams{
-		ID:        uuid.New(),
-		CreatedAt: time.Now(),
-		UpdatedAt: time.Now(),
-		Email:     texto.Email,
+		ID:             uuid.New(),
+		CreatedAt:      time.Now(),
+		UpdatedAt:      time.Now(),
+		Email:          texto.Email,
+		HashedPassword: hashed,
 	}
 
 	//Create user
