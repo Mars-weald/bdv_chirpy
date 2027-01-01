@@ -41,7 +41,7 @@ func (conf apiConfig) userHandler(writer http.ResponseWriter, req *http.Request)
 		hashed, err = auth.HashPassword(texto.Password)
 		if err != nil {
 			fmt.Printf("ERROR hashing: %s\n", err)
-			os.Exit(1)
+			return
 		}
 	}
 	fmt.Println(hashed)
